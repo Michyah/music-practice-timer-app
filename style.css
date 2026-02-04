@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap');
+
+body {
+    font-family: 'Pixelify Sans';
+    background-image: url("music background.png");
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    padding: 20px 30px;
+    font-size: 16px;
+    border-radius: 0px;
+    cursor: pointer;
+    border: 3px solid;
+    border-color: #a27777;
+    background-color: #fff2f1;
+}
+
+.buttons_confirm button:hover {
+  color: #fff2f1;
+  background-color: #a27777;
+  transition-duration: 0.4s;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.button span {
+    display: inline-block;
+    position: relative;
+    transition: 0.5s;
+}
+
+.button span:after {
+    content: '\266B';
+    position: absolute;
+    opacity: 0;
+    right: -20px;
+    transition: 0.5s;
+}
+
+.button:hover span {
+    padding-right: 25px;
+}
+
+.button:hover span:after {
+    opacity: 1;
+    right: 0;
+}
+
+div.text {
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Time Confirmation Page */
+
+#agenda {
+    background-color: lightpink;
+    width: 200px;
+    border: 3px solid black;
+    padding: 20px;
+    margin: 20px;
+    position: relative;
+    /* left: 175px; */
+}
+
+.agenda_title {
+    text-align: center;
+}
+
+.buttons_confirm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}

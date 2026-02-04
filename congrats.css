@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap');
+
+
+body {
+    font-family: 'Pixelify Sans';
+    background-image: url("music background.png");
+    align-items: center;  
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+h6 {
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+}
+
+h3 {
+    text-align: center;
+}
+
+button {
+    padding: 20px 30px;
+    font-size: 16px;
+    border-radius: 0px;
+    cursor: pointer;
+    border: 3px solid;
+    border-color: #a27777;
+    background-color: #fff2f1;
+}
+
+button:hover {
+  color: #fff2f1;
+  background-color: #a27777;
+  transition-duration: 0.4s;
+}
+
+.center-button {
+  text-align: center;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- AKA HOMEPAGE -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .container {
+      display: grid;
+      grid-template-columns: auto auto;
+      /* background-color: dodgerblue; */
+      padding: 10px;
+    }
+
+    .container div {
+      background-color: #f1f1f1;
+      border: 1px solid black;
+      padding: 50px;
+      font-size: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="text">
+    <h4 id="date_time">[insert date and time]</h4>
+
+    <h1>How long do you want to practice for today?</h1>
+  </div>
+  <div class="buttons">
+    <button class="button" onclick="minTest(30)"><span>30 Mins</span></button>
+    <button class="button" onclick="minTest(60)"><span>1 Hr</span></button>
+    <button class="button" onclick="minTest(120)"><span>2 Hrs</span></button>
+    <button class="button" onclick="minTest(180)"><span>3 Hrs</span></button>
+    <!-- <button class="button" onclick="minTest(1)"><span>(testing)</span></button> -->
+  </div>
+
+  <!-- <a href="pages/congradulations.html">Go to new page experiment</a> goes to a different page -->
+
+  <script src="js/app.js"></script>
+  <!-- <script src="js/timer.js"></script> -->
+  <!-- <script src="js/task.js"></script> -->
+
+</body>
+
+</html>

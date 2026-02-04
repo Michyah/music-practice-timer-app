@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../css/timer_page.css">
+
+</head>
+<body>
+
+    <h4 id="clock"></h4>
+
+    <h1 id="currentTask">Current Task: [current task]</h1>
+
+    <!-- <button id="startbtn" onclick="startCount(mins)">START</button> -->
+
+    <div class="container">
+        <p id="countdown"></p>
+    </div>
+
+    <!-- <a id="quitButton" href="quit.html">quit</a> -->
+
+    <br>
+
+    <button class="button" id="quitBtn">Quit</button>
+
+    <!-- The Modal -->
+    <div id="quitConfirm" class="modal">
+
+    <!-- Modal content -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Are you sure you want to quit?</h2>
+      </div>
+      <div class="modal-body">
+        <h5>Your practice plan will be stopped</h5>
+      </div>
+      <div class="modal-footer">
+        <button onclick="quitPractice()">Quit</button>
+        <button onclick="closeModal()">Continue</button>
+      </div>
+    </div>
+    </div>
+
+    <!-- Time's Up Modal -->
+    <div id="timeUp" class="modal">
+
+    <!-- content -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Time's up!</h2>
+      </div>
+      <div class="modal-body">
+        <h1>Good work!</h1>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeTimeUp()">I'm ready!</button>
+      </div>
+    </div>
+    </div>
+
+
+   <br>
+    <!-- <a href="congratulations.html">Go to new page experiment</a> -->
+    
+    <script src="../js/app.js"></script>
+    <script src="../js/task.js"></script>
+    <script src="../js/timer.js"></script>
+</body>
+</html>
+
+<!-- https://www.youtube.com/watch?v=x7WJEmxNlEs -->

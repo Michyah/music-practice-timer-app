@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap');
+    
+    body{
+      font-family: 'Pixelify Sans';
+      margin: 0;
+    }
+
+    p {
+      background-color: white;
+      display: inline-flex;
+      justify-content: center;
+      font-size: 50px;
+      height: 70px;
+      width: 200px;
+    }
+
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Sit on top */
+      left: 0;
+      top: 0;
+      width: 100%; /* Full width */
+      height: 100%; /* Full height */
+      overflow: auto; /* Enable scroll if needed */
+      background-color: rgb(0,0,0); /* Fallback color */
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      position: fixed;
+      bottom: 0;
+      background-color: #fefefe;
+      width: 100%;
+      animation-name: slideIn;
+      animation-duration: 0.4s
+    }
+
+    .modal-header {
+      padding: 2px 16px;
+      background-color: #f3c6ed;
+      color: white;
+    }
+
+    .modal-body {padding: 2px 16px;}
+
+    .modal-footer {
+      padding: 2px 16px;
+      background-color: #f3c6ed;
+      color: white;
+    }
+  </style>
+
+</head>
+<body>
+
+    <h6 id="clock"></h6>
+
+    <script>
+        
+        function updateClock() {
+          var now = new Date();
+          
+          var timeString = now.toLocaleTimeString(); 
+          
+          document.getElementById('clock').textContent = timeString;
+        }
+
+        // Call the function once when the page loads
+        updateClock();
+        
+        // Update the time every second (1000 milliseconds)
+        setInterval(updateClock, 1000);
+    </script>
+
+    <h2>Current Task: [current task]</h2>
+
+    <!-- <button id="startbtn" onclick="startCount(mins)">START</button> -->
+
+    <div class="container">
+        <p id="countdown"></p>
+        <script src="app.js"></script>
+    </div>
+
+    <!-- <a id="quitButton" href="quit.html">quit</a> -->
+
+    <button id="quitBtn">Quit</button>
+
+    <!-- The Modal -->
+    <div id="quitConfirm" class="modal">
+
+    <!-- Modal content -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Are you sure you want to quit?</h2>
+      </div>
+      <div class="modal-body">
+        <h5>Your practice plan will be stopped</h5>
+      </div>
+      <div class="modal-footer">
+        <button onclick="quitPractice()">Quit</button>
+        <button onclick="closeModal()">Continue</button>
+      </div>
+    </div>
+    </div>
+
+
+    <script>
+      // Get the modal
+      var modal = document.getElementById("quitConfirm");
+
+      // Get the button that opens the modal
+      var btn = document.getElementById("quitBtn");
+
+      // When the user clicks the button, open the modal 
+      btn.onclick = function() {
+        modal.style.display = "block";
+      }
+
+      // When the user clicks on "Continue", close the modal
+      function closeModal() {
+        alert("hi");
+        console.log("after alert");
+        modal.style.display = "none";
+      }
+
+      function quitPractice() {
+        window.location.href = "../index.html";
+      }
+
+      // When the user clicks anywhere outside of the modal, close it
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      }
+      </script>
+
+    <script>
+      const mins = localStorage.getItem('numOfMins');
+      console.log(mins);
+    </script>
+
+    <!-- <a href="pages/congradulations.html">Go to new page experiment</a> goes to a different page -->
+    
+  <script>
+    // Get min from localStorage (or however you have it)
+  let totalSeconds = mins * 60;
+  let timer; // store the interval ID
+
+  function updateCountdown() {
+
+    if (totalSeconds <= 0) {
+      clearInterval(timer);     // stop timer
+      countdown.innerHTML = "0:00";
+      alert("Time's up!");
+      window.location.href = "rest.html";
+      return;
+    }
+
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    countdown.innerHTML = `${minutes}:${seconds.toString().padStart(2, "0")}`;
+
+    totalSeconds--; 
+  }
+
+  function startCount() {
+    timer = setInterval(updateCountdown, 1000);
+  }
+
+  startCount();
+
+
+  </script>
+</body>
+</html>
+
+<!-- https://www.youtube.com/watch?v=x7WJEmxNlEs -->
